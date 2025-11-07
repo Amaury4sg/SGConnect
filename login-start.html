@@ -42,6 +42,12 @@ function authenticate() {
   url+=CONFIG[opts.env].host+'authorize'
   if(opts.internal=='true' && !CONFIG[opts.env].third_party) url=url.replace("https://", "https://internal.")
   url+='?scope=openid%20profile'
+
+
+  if(opts.ifscope=='true'){  
+    url+='%20'+opts.scopename
+  }
+
   url+='&nonce=A'
   url+='&redirect_uri=https://amaury4sg.github.io/sgconnect.github.io/login-ok.html'
   url+='&response_type=id_token%20'+opts.flow
@@ -78,7 +84,20 @@ function authenticate() {
 <h1>SG Connect login test</h1>
 <br/><br/>
 <table align="center">
-<tr><th>Environment</th><th>Flow</th><th>Level</th><th>Scope</th><th>Seclin or not Seclin</th><th>domain hint</th><th>prompt = login</th><th>Max age</th><th>forceauth = true</th><th>jsonclaim = true</th><th>login hint</th></tr>
+<tr>
+ <th>Environment</th>
+ <th>Flow</th>
+ <th>Level</th>
+ <th>additionnal scope</th>
+ <th>Scope</th>
+ <th>Seclin or not Seclin</th>
+ <th>domain hint</th>
+ <th>prompt = login</th>
+ <th>Max age</th>
+ <th>forceauth = true</th>
+ <th>jsonclaim = true</th>
+ <th>login hint</th>
+</tr>
 <tr>
 <td style="text-align:left">
   <input type="radio" name="env" value="uat" checked> sso-uat.sgmarkets.com (UAT)<br>
@@ -97,7 +116,11 @@ function authenticate() {
   <input type="radio" name="level" value="L4-VPN"> L4 VPN (UNIPASS/trustbuilder)<br>
 </td>
 <td style="text-align:left">
-  <input type="text" name="scopename" value="api.sgconnect-role.app.sgh"><br>
+  <input type="radio" name="ifscope" value="true">add scope<br>
+  <input type="radio" name="ifscope" value="false" checked>don't add scope<br>
+</td>
+<td style="text-align:left">
+  <input type="text" name="scopename" value="nova_mobile_sso"><br>
 </td>
 <td style="text-align:left">
   <input type="radio" name="internal" value="false" checked>Standard<br>
